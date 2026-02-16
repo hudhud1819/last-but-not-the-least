@@ -1,0 +1,2117 @@
+/* ============================================
+   REQUESTER DASHBOARD (r-* classes) – COMPLETE REDESIGN
+   Matches Head Department Dashboard (dept-*) exactly
+   + NUCLEAR GAP REMOVER for sidebar/main
+   ============================================ */
+
+/* ---------- GLOBAL LAYOUT – KILL EVERY GAP ---------- */
+.dashboard-layout {
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  column-gap: 0 !important;
+  row-gap: 0 !important;
+  border: none !important;
+}
+
+.insa-sidebar {
+  margin: 0 !important;
+  padding: 0 !important;
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+.dashboard-main-content {
+  margin: 0 !important;
+  padding: 0 !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  border-left: none !important;
+}
+
+.rrequester-dashboard {
+  margin: 0 !important;
+  padding: 20px !important;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.dashboard-main-content > *:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* ---------- DASHBOARD CONTENT – CENTERED, MAX WIDTH ---------- */
+.rdashboard-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.rdashboard-content h2 {
+  color: #2c3e50;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.rdashboard-content .rsubtitle {
+  color: #7f8c8d;
+  font-size: 16px;
+  margin-top: -10px;
+  margin-bottom: 25px;
+}
+
+/* ---------- CARDS – exactly like .dept-stat-box ---------- */
+.rinsa-card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  border: 1px solid #eaeaea;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rinsa-card:hover {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.rinsa-card .rcard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: none;
+}
+
+.rinsa-card .rcard-header h3 {
+  color: #2c3e50;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- STATS GRID – .dept-stats-grid clone ---------- */
+.rstats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.rinsa-card.stat-card,
+.rstat-card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  border: 1px solid #eaeaea;
+  transition: all 0.3s ease;
+}
+
+.rinsa-card.stat-card:hover,
+.rstat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.rstat-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.rstat-title {
+  font-size: 14px;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- RECENT REQUESTS – .recent-item style ---------- */
+.rrecent-requests .rrequest-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rrecent-requests .rrequest-item:hover {
+  border-color: #3498db;
+  background: #f1f9ff;
+  transform: translateX(4px);
+}
+
+.rrecent-requests .rrequest-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.rrecent-requests .rrequest-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rrecent-requests .rrequest-id {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: #ecf0f1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #7f8c8d;
+}
+
+.rrecent-requests .request-subdepartment {
+  font-size: 11px;
+  background: #e8f4fc;
+  color: #3498db;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.rrecent-requests .rrequest-date {
+  font-size: 12px;
+  color: #95a5a6;
+  white-space: nowrap;
+}
+
+/* ---------- FORM CARDS – compact, elegant ---------- */
+.rcategory-forms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.rform-card {
+  background: white;
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.rform-card:hover {
+  border-color: #3498db;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.rform-card .rform-icon {
+  font-size: 28px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: 8px;
+  color: #2c3e50;
+}
+
+.rform-card .rform-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 10px 0 5px;
+}
+
+.rform-card .rform-description {
+  font-size: 14px;
+  color: #7f8c8d;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  flex: 1;
+}
+
+.rform-card .rbtn-primary {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 100%;
+}
+
+.rform-card .rbtn-primary:hover {
+  background: #34495e;
+}
+
+.rform-card .rbtn-secondary {
+  background: #ecf0f1;
+  color: #7f8c8d;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+}
+
+.rform-card.coming-soon {
+  opacity: 0.8;
+  background: #fafbfc;
+}
+
+/* ---------- CATEGORY GROUPS – .dept-quick-access style ---------- */
+.rcategory-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.rcategory-group-card {
+  background: white;
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.rcategory-group-card:hover {
+  border-color: #3498db;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.rcategory-group-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+/* ---------- REQUESTS TABLE – .dept-data-table clone ---------- */
+.rrequests-table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+  border-radius: 8px;
+  background: white;
+}
+
+.rrequests-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  min-width: 1000px;
+}
+
+.rrequests-table thead {
+  background: #2c3e50;
+}
+
+.rrequests-table th {
+  color: white;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.rrequests-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 13px;
+  color: #2c3e50;
+}
+
+.rrequests-table tr:hover td {
+  background: #f8f9fa;
+}
+
+.rrequests-table .rrequest-id-cell {
+  font-family: monospace;
+  color: #7f8c8d;
+  font-size: 12px;
+}
+
+.rrequests-table .rsubdepartment-badge {
+  background: #e8f4fc;
+  color: #3498db;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rrequests-table .rhandler-info {
+  font-size: 12px;
+  color: #95a5a6;
+}
+
+/* ---------- STATUS & PRIORITY BADGES – head dept colours ---------- */
+.status-badge,
+.rstatus-badge,
+.priority-badge,
+.rpriority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.status-pending,
+.rstatus-pending { background: #fff3cd; color: #856404; }
+.status-badge.status-in-review,
+.rstatus-in-review { background: #cce5ff; color: #004085; }
+.status-badge.status-completed,
+.rstatus-completed { background: #d4edda; color: #155724; }
+.status-badge.status-rejected,
+.rstatus-rejected { background: #f8d7da; color: #721c24; }
+.status-badge.status-cancelled,
+.rstatus-cancelled { background: #e2e3e5; color: #383d41; }
+.status-badge.status-returned,
+.rstatus-returned { background: #e2e3e5; color: #383d41; }
+
+.priority-badge.priority-urgent,
+.rpriority-urgent { background: #f8d7da; color: #721c24; }
+.priority-badge.priority-high,
+.rpriority-high { background: #f8d7da; color: #721c24; }
+.priority-badge.priority-medium,
+.rpriority-medium { background: #fff3cd; color: #856404; }
+.priority-badge.priority-low,
+.rpriority-low { background: #d4edda; color: #155724; }
+
+/* ---------- COMPLAINT ITEMS – .recent-item style ---------- */
+.rcomplaint-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rcomplaint-item:hover {
+  border-color: #3498db;
+  background: #f1f9ff;
+}
+
+/* ---------- DRAFTS – modern card grid ---------- */
+.rdrafts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.rdraft-card {
+  background: white;
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.rdraft-card:hover {
+  border-color: #3498db;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.rdraft-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.rdraft-footer .rbtn-primary {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rdraft-footer .rbtn-primary:hover {
+  background: #34495e;
+}
+
+.rdraft-footer .rbtn-secondary {
+  background: #ecf0f1;
+  color: #7f8c8d;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rdraft-footer .rbtn-secondary:hover {
+  background: #bdc3c7;
+  color: white;
+}
+
+/* ---------- MODALS – head dept style ---------- */
+.rmodal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.rmodal-content {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  border: 1px solid #eaeaea;
+}
+
+.rmodal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #ecf0f1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+}
+
+.rmodal-header h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.rmodal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #95a5a6;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.rmodal-close:hover {
+  color: #2c3e50;
+}
+
+.rmodal-body {
+  padding: 15px;
+}
+
+.rmodal-footer {
+  padding: 20px 25px;
+  border-top: 1px solid #ecf0f1;
+  background: #f8f9fa;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-radius: 0 0 12px 12px;
+}
+
+.rmodal-footer .rinsa-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rmodal-footer .rinsa-btn.primary {
+  background: #2c3e50;
+  color: white;
+}
+
+.rmodal-footer .rinsa-btn.primary:hover {
+  background: #34495e;
+}
+
+.rmodal-footer .rinsa-btn.secondary {
+  background: white;
+  border: 1px solid #bdc3c7;
+  color: #7f8c8d;
+}
+
+.rmodal-footer .rinsa-btn.secondary:hover {
+  background: #ecf0f1;
+}
+
+/* ---------- NOTIFICATIONS – COMPLETE GREY THEME (r-* classes) ---------- */
+/* Notification Panel */
+.rnotification-panel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 9999;
+}
+
+.rnotification-panel {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 420px;
+  max-height: calc(100vh - 100px);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border: 1px solid #eaeaea;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.rnotification-panel-header {
+  padding: 18px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rnotification-panel-header h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.rnotification-panel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.rnotification-list {
+  overflow-y: auto;
+  padding: 10px 0;
+  max-height: 500px;
+}
+
+/* Notification Items – Unread vs Read */
+.rnotification-item,
+.rnotification-detailed-item {
+  display: flex;
+  gap: 12px;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 4px solid transparent;
+  margin-bottom: 2px;
+}
+
+.rnotification-item:hover,
+.rnotification-detailed-item:hover {
+  background: #f1f5f9;
+}
+
+/* Unread – blue left border, light blue background */
+.rnotification-item.unread,
+.rnotification-detailed-item.unread {
+  background: #edeaea;
+  border-left-color: grey;
+}
+
+/* READ NOTIFICATIONS – CLEAN GREY THEME */
+.rnotification-item.read,
+.rnotification-item:not(.unread),
+.rnotification-detailed-item.read,
+.rnotification-detailed-item:not(.unread) {
+  background: #f8fafc;
+  border-left-color: #cbd5e1;
+  opacity: 0.9;
+}
+
+.rnotification-item.read:hover,
+.rnotification-item:not(.unread):hover,
+.rnotification-detailed-item.read:hover,
+.rnotification-detailed-item:not(.unread):hover {
+  background: #f1f5f9;
+  border-left-color: #94a3b8;
+}
+
+.rnotification-item.read .rnotification-message,
+.rnotification-detailed-item.read .rnotification-detailed-message {
+  color: #475569;
+  font-weight: 400;
+}
+
+.rnotification-item.read .rnotification-icon,
+.rnotification-detailed-item.read .rnotification-detailed-icon {
+  opacity: 0.7;
+  filter: grayscale(40%);
+}
+
+.rnotification-item.read .rnotification-time,
+.rnotification-detailed-item.read .rnotification-detailed-time {
+  color: #64748b;
+}
+
+/* Notification Icons */
+.rnotification-icon,
+.rnotification-detailed-icon {
+  font-size: 20px;
+  min-width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  color: #4a5568;
+}
+
+.rnotification-content,
+.rnotification-detailed-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.rnotification-title,
+.rnotification-detailed-header h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 4px;
+}
+
+.rnotification-time,
+.rnotification-detailed-time {
+  font-size: 11px;
+  color: #a0aec0;
+  white-space: nowrap;
+}
+
+.rnotification-message,
+.rnotification-detailed-message {
+  font-size: 13px;
+  color: #4a5568;
+  line-height: 1.4;
+  margin: 4px 0 6px;
+}
+
+.rnotification-context,
+.rnotification-detailed-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: #718096;
+  margin-top: 6px;
+}
+
+/* Notification Panel Specifics */
+.rnotification-panel .rnotification-item {
+  border-radius: 0;
+  margin: 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Notifications Tab (detailed) */
+.rnotifications-list-detailed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.rnotification-detailed-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.rnotification-detailed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.rnotification-detailed-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Mark Read Button */
+.rbtn-icon.mark-read-btn {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #4a5568;
+  cursor: pointer;
+}
+
+.rbtn-icon.mark-read-btn:hover {
+  background: #edf2f7;
+  border-color: #94a3b8;
+}
+
+/* Notification Priority Badges */
+.rnotification-priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.notification-priority-high,
+.rnotification-priority-high {
+  background: #fed7d7;
+  color: #c53030;
+}
+.notification-priority-medium,
+.rnotification-priority-medium {
+  background: #feebc8;
+  color: #c05621;
+}
+.notification-priority-low,
+.rnotification-priority-low {
+  background: #c6f6d5;
+  color: #276749;
+}
+
+/* ---------- FILTER CONTROLS – .dept-filters style ---------- */
+.rcontrols-row,
+.rfilters-panel {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  border: 1px solid #eaeaea;
+  margin-bottom: 20px;
+}
+
+.rsearch-filter {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rsearch-input {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  flex: 1;
+  min-width: 250px;
+}
+
+.rsearch-input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+}
+
+.rfilter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 180px;
+}
+
+.rfilter-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rfilter-group select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+}
+
+/* ---------- BUTTONS – consistent grey-blue ---------- */
+.rrefresh-small-btn {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rrefresh-small-btn:hover {
+  background: #34495e;
+}
+
+.rrefresh-small-btn:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+.rbtn-icon {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rbtn-icon:hover {
+  background: #f8f9fa;
+  border-color: #3498db;
+  color: #3498db;
+}
+
+/* ---------- CUSTOMER COMPLAINT SECTION ---------- */
+.rcustomer-complaint-card textarea,
+.rinsa-textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 20px;
+}
+
+.rcustomer-complaint-card textarea:focus,
+.rinsa-textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+}
+
+.rsubmit-complaint-btn,
+.rinsa-btn.primary.submit-complaint-btn {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rsubmit-complaint-btn:hover,
+.rinsa-btn.primary.submit-complaint-btn:hover {
+  background: #34495e;
+}
+
+/* ---------- LOADING & EMPTY STATES ---------- */
+.rloading-state,
+.rempty-state,
+.rerror-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #95a5a6;
+  font-size: 14px;
+}
+
+.rloading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #ecf0f1;
+  border-top: 3px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.rempty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .rstats-grid,
+  .rcategory-forms-grid,
+  .rdrafts-grid,
+  .rcategory-groups-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rsearch-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rmodal-content {
+    width: 95%;
+  }
+
+  .rnotification-panel {
+    width: 100%;
+    top: 70px;
+    right: 0;
+    left: 0;
+    border-radius: 0;
+    max-height: calc(100vh - 70px);
+  }
+}
+/* ============================================
+   MISSED CSS – REQUIRED FOR COMPLETE RENDERING
+   (r-* class names, notification grey theme, modals, reports, drafts)
+   ============================================ */
+
+/* ---------- NOTIFICATIONS – COMPLETE GREY THEME (FIXES & ADDITIONS) ---------- */
+/* Fix for typo in notification panel message */
+.rrnotification-message {
+  font-size: 13px;
+  color: #4a5568;
+  line-height: 1.4;
+  margin: 4px 0 6px;
+}
+
+.rnotification-item.read .rrnotification-message,
+.rnotification-detailed-item.read .rnotification-detailed-message {
+  color: #475569 !important;
+  font-weight: 400;
+}
+
+/* Unread indicator dot */
+.rnotification-unread-indicator {
+  width: 8px;
+  height: 8px;
+  background: #3498db;
+  border-radius: 50%;
+  margin-left: 8px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* Action link hint */
+.raction-link-hint {
+  font-size: 11px;
+  color: #64748b;
+  font-style: italic;
+}
+
+.raction-link {
+  color: #3498db;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px dashed #3498db;
+}
+
+.raction-link:hover {
+  color: #2980b9;
+  border-bottom-style: solid;
+}
+
+/* ---------- COMPLAINT DETAILS MODAL – COMPLETE STYLING ---------- */
+.rcomplaint-ref-badge,
+.rrequest-ref-badge {
+  background: #2c3e50;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.rcomplaint-info-section,
+.rrequest-info-section {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.rinfo-row {
+  display: flex;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.rinfo-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rinfo-label {
+  width: 120px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.rinfo-value {
+  flex: 1;
+  font-size: 13px;
+  color: #2d3748;
+}
+
+.rcomplaint-description-section,
+.rform-data-section {
+  margin-bottom: 25px;
+}
+
+.rcomplaint-description-section h4,
+.rform-data-section h4,
+.rcomments-feedback-section h4 {
+  color: #2d3748;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.rdescription-content {
+  background: #f7fafc;
+  padding: 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #2d3748;
+  border-left: 4px solid #3498db;
+}
+
+/* Comments & Feedback */
+.rcomments-feedback-section {
+  margin-top: 25px;
+}
+
+.rstaff-feedback-section,
+.rrequester-replies-section {
+  margin-bottom: 20px;
+}
+
+.rfeedback-count {
+  background: #e2e8f0;
+  color: #4a5568;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.staff-comment-card,
+.requester-comment-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.rcomment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.rcomment-author-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rcomment-author-name {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 13px;
+}
+
+.rcomment-author-role {
+  background: #e8f4fc;
+  color: #2c5282;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rcomment-author-dept {
+  background: #f0f5f9;
+  color: #4a5568;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.rcomment-date {
+  font-size: 11px;
+  color: #718096;
+}
+
+.rcomment-content {
+  font-size: 14px;
+  color: #2d3748;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.rcomment-type-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rcomment-type-badge.staff-badge {
+  background: #e8f4fc;
+  color: #2c5282;
+}
+
+/* Requester replies */
+.rrequester-replies-section h5 {
+  color: #2d3748;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.requester-comment-card {
+  background: #f0fff4;
+  border-left: 4px solid #48bb78;
+}
+
+/* ---------- DRAFTS – MISSED STYLES ---------- */
+.rdraft-meta-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.rdraft-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.rmeta-label {
+  font-size: 11px;
+  color: #718096;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rmeta-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #2d3748;
+}
+
+.rdraft-preview {
+  background: #f7fafc;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+.rdraft-preview h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+.rpreview-key {
+  font-size: 12px;
+  font-weight: 500;
+  color: #4a5568;
+  min-width: 100px;
+}
+
+.rpreview-value {
+  font-size: 12px;
+  color: #2d3748;
+  word-break: break-word;
+}
+
+.rpreview-more {
+  font-size: 11px;
+  color: #718096;
+  font-style: italic;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.rdraft-actions .rbtn-icon.draft-delete-btn {
+  color: #e53e3e;
+  border-color: #fed7d7;
+  background: white;
+}
+
+.rdraft-actions .rbtn-icon.draft-delete-btn:hover {
+  background: #fff5f5;
+  border-color: #e53e3e;
+}
+
+/* ---------- REPORTS SECTION – COMPLETE STYLING ---------- */
+.rreports-summary {
+  margin-bottom: 30px;
+}
+
+.rreports-summary h3 {
+  color: #2d3748;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.rsummary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.rsummary-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.2s ease;
+}
+
+.rsummary-card:hover {
+  border-color: #3498db;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.rsummary-icon {
+  font-size: 32px;
+  min-width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7fafc;
+  border-radius: 8px;
+  color: #2c3e50;
+}
+
+.rsummary-content {
+  flex: 1;
+}
+
+.rsummary-content h4 {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.rsummary-number {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 4px;
+}
+
+.rsummary-subtext {
+  font-size: 12px;
+  color: #a0aec0;
+}
+
+/* Status Chart */
+.rstatus-chart {
+  margin-top: 20px;
+}
+
+.rchart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rchart-bar-item {
+  width: 100%;
+}
+
+.rbar-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.rbar-status {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.rbar-count {
+  color: #718096;
+}
+
+.rbar-container {
+  height: 24px;
+  background: #edf2f7;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.rbar-fill {
+  height: 100%;
+  border-radius: 12px;
+  transition: width 0.5s ease;
+}
+
+.rchart-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #a0aec0;
+}
+
+/* ---------- CATEGORY FORMS – LIST VIEW ---------- */
+.rcategory-forms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rcategory-forms-list .rform-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.rcategory-forms-list .rform-header {
+  margin-right: 20px;
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rcategory-forms-list .rform-content {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.rcategory-forms-list .rform-actions {
+  width: 140px;
+  margin-top: 0;
+}
+
+/* ---------- FORM FULL PAGE – REMOVE BORDERS ---------- */
+.rform-full-page-container {
+  width: 100%;
+  min-height: 100vh;
+  background: white !important;
+}
+
+body.form-full-page-mode .insa-header,
+body.form-full-page-mode .insa-sidebar,
+body.form-full-page-mode .insa-footer {
+  display: none !important;
+}
+
+body.form-full-page-mode .dashboard-layout {
+  min-height: 100vh;
+}
+
+/* ---------- MODAL ACTIONS – ALIGNMENT ---------- */
+.rrequest-actions-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #edf2f7;
+}
+
+.rrequest-actions-section .rinsa-btn {
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rrequest-actions-section .rinsa-btn.primary {
+  background: #2c3e50;
+  color: white;
+}
+
+.rrequest-actions-section .rinsa-btn.primary:hover {
+  background: #34495e;
+}
+
+.rrequest-actions-section .rinsa-btn.secondary {
+  background: white;
+  border: 1px solid #cbd5e0;
+  color: #4a5568;
+}
+
+.rrequest-actions-section .rinsa-btn.secondary:hover {
+  background: #f7fafc;
+  border-color: #3498db;
+}
+
+.rrequest-actions-section .rinsa-btn.danger {
+  background: #fff5f5;
+  border: 1px solid #fc8181;
+  color: #c53030;
+}
+
+.rrequest-actions-section .rinsa-btn.danger:hover:not(:disabled) {
+  background: #fed7d7;
+  border-color: #e53e3e;
+}
+
+.rrequest-actions-section .rinsa-btn.danger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- SUBDEPARTMENT BADGE IN COMPLAINTS ---------- */
+.rsubdepartment-badge {
+  background: #e8f4fc;
+  color: #2c5282;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* ---------- FEEDBACK INDICATOR ---------- */
+.rfeedback-indicator-small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #4a5568;
+  margin-left: 8px;
+}
+
+.rfeedback-indicator-small.unread {
+  background: #3498db;
+  color: white;
+}
+
+.unread-dot {
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 4px;
+}
+
+/* ---------- RESPONSIVE TWEAKS ---------- */
+@media (max-width: 768px) {
+  .rcategory-forms-list .rform-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .rcategory-forms-list .rform-header {
+    margin-right: 0;
+    margin-bottom: 12px;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .rcategory-forms-list .rform-actions {
+    width: 100%;
+    margin-top: 12px;
+  }
+  
+  .rinfo-row {
+    flex-direction: column;
+  }
+  
+  .rinfo-label {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  
+  .rsummary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ============================================
+   MISSED BUTTONS & NOTIFICATION ICON – r-* + .btn-icon
+   ============================================ */
+
+/* ---------- NOTIFICATION ICON (for sidebar) ---------- */
+.rnotification-icon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.rnotification-icon-wrapper:hover {
+  background: #f1f5f9;
+}
+
+.rnotification-icon-bell {
+  position: relative;
+  font-size: 22px;
+  color: #4a5568;
+}
+
+.rnotification-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #e53e3e;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid white;
+}
+
+/* ---------- NOTIFICATION PANEL BUTTONS (.btn-icon) ---------- */
+.rnotification-panel-actions .btn-icon {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4a5568;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rnotification-panel-actions .btn-icon:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #1e293b;
+}
+
+.rnotification-panel-actions .btn-icon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #f8fafc;
+}
+
+.rnotification-panel-actions .btn-icon.close-btn {
+  font-size: 18px;
+  padding: 6px 10px;
+}
+
+/* ---------- INSA BUTTON BASE & VARIANTS ---------- */
+.rinsa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.rinsa-btn.primary {
+  background: #2c3e50;
+  color: white;
+}
+
+.rinsa-btn.primary:hover:not(:disabled) {
+  background: #34495e;
+}
+
+.rinsa-btn.secondary {
+  background: white;
+  border: 1px solid #cbd5e0;
+  color: #4a5568;
+}
+
+.rinsa-btn.secondary:hover:not(:disabled) {
+  background: #f7fafc;
+  border-color: #3498db;
+  color: #2c3e50;
+}
+
+.rinsa-btn.danger {
+  background: #fff5f5;
+  border: 1px solid #fc8181;
+  color: #c53030;
+}
+
+.rinsa-btn.danger:hover:not(:disabled) {
+  background: #fed7d7;
+  border-color: #e53e3e;
+  color: #9b2c2c;
+}
+
+.rinsa-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- REFRESH SMALL BUTTON (disabled state) ---------- */
+.rrefresh-small-btn:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.rrefresh-small-btn.emoji-btn {
+  font-size: 16px;
+  padding: 8px 14px;
+}
+
+/* ---------- FILTER TOGGLE BUTTON (active & hover) ---------- */
+.rfilter-toggle {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rfilter-toggle:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.rfilter-toggle.active {
+  background: #2c3e50;
+  color: white;
+  border-color: #2c3e50;
+}
+
+.rfilter-toggle.active:hover {
+  background: #34495e;
+}
+
+/* ---------- VIEW TOGGLE BUTTONS (disabled & active) ---------- */
+.rview-btn {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 16px;
+  color: #4a5568;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rview-btn.active {
+  background: #2c3e50;
+  color: white;
+  border-color: #2c3e50;
+}
+
+.rview-btn:hover:not(.active):not(:disabled) {
+  border-color: #3498db;
+  color: #3498db;
+  background: #ebf8ff;
+}
+
+.rview-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- FAVORITE BUTTON (active & hover) ---------- */
+.rfavorite-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #cbd5e0;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 4px;
+  line-height: 1;
+}
+
+.rfavorite-btn:hover {
+  color: #fbbf24;
+  transform: scale(1.1);
+}
+
+.rfavorite-btn.favorited {
+  color: #fbbf24;
+}
+
+/* ---------- BACK TO CATEGORIES BUTTON ---------- */
+.rback-to-categories-btn {
+  background: #718096;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.rback-to-categories-btn:hover {
+  background: #4a5568;
+}
+
+/* ---------- DRAFT BUTTONS (secondary & primary) ---------- */
+.rdraft-footer .rbtn-secondary,
+.rdraft-footer .rbtn-primary {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.rdraft-footer .rbtn-secondary {
+  background: #ecf0f1;
+  color: #7f8c8d;
+}
+
+.rdraft-footer .rbtn-secondary:hover:not(:disabled) {
+  background: #bdc3c7;
+  color: white;
+}
+
+.rdraft-footer .rbtn-primary {
+  background: #2c3e50;
+  color: white;
+}
+
+.rdraft-footer .rbtn-primary:hover:not(:disabled) {
+  background: #34495e;
+}
+
+.rdraft-footer .rbtn-secondary:disabled,
+.rdraft-footer .rbtn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- COMPLAINT SUBMIT BUTTON (ensuring consistent) ---------- */
+.rsubmit-complaint-btn,
+.rinsa-btn.primary.submit-complaint-btn {
+  background: #2c3e50;
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: auto;
+  min-width: 200px;
+}
+
+.rsubmit-complaint-btn:hover:not(:disabled),
+.rinsa-btn.primary.submit-complaint-btn:hover:not(:disabled) {
+  background: #34495e;
+}
+
+.rsubmit-complaint-btn:disabled,
+.rinsa-btn.primary.submit-complaint-btn:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+/* ---------- VIEW ALL COMPLAINTS BUTTON ---------- */
+.rshow-all-complaints .rinsa-btn.secondary {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  background: white;
+  border: 1px solid #cbd5e0;
+  color: #4a5568;
+}
+
+.rshow-all-complaints .rinsa-btn.secondary:hover {
+  background: #f7fafc;
+  border-color: #3498db;
+  color: #2c3e50;
+}
+
+/* ---------- ICON BUTTONS IN TABLE (edit/view) ---------- */
+.raction-buttons-group .rbtn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.raction-buttons-group .rbtn-icon.view-btn {
+  color: #3498db;
+}
+
+.raction-buttons-group .rbtn-icon.view-btn:hover {
+  background: #ebf8ff;
+  border-color: #3498db;
+}
+
+.raction-buttons-group .rbtn-icon.edit-btn {
+  color: #e67e22;
+}
+
+.raction-buttons-group .rbtn-icon.edit-btn:hover {
+  background: #fff4e6;
+  border-color: #e67e22;
+}
+
+/* ---------- NOTIFICATION MARK READ BUTTON (in detailed view) ---------- */
+.rnotification-detailed-actions-side .rbtn-icon.mark-read-btn {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  color: #4a5568;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rnotification-detailed-actions-side .rbtn-icon.mark-read-btn:hover {
+  background: #edf2f7;
+  border-color: #3498db;
+  color: #3498db;
+}
+
+/* ---------- RETRY BUTTON (error message) ---------- */
+.retry-btn {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 12px;
+  cursor: pointer;
+}
+
+.retry-btn:hover {
+  background: #34495e;
+}
+/* ===== View All / Show Less Button ===== */
+.rview-all-btn {
+  background: transparent;
+  border: 1px solid #2196f3;
+  color: #2196f3;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.rview-all-btn:hover {
+  background: #2196f3;
+  color: white;
+  border-color: #2196f3;
+  box-shadow: 0 2px 6px rgba(33, 150, 243, 0.3);
+}
+
+.rview-all-btn:active {
+  transform: scale(0.97);
+}
+
+/* Optional: Add a small arrow icon using pseudo-element */
+.rview-all-btn::after {
+  content: "↓";
+  font-size: 14px;
+  transition: transform 0.2s ease;
+}
+
+/* When showing less (expanded state), change arrow direction */
+.rview-all-btn[title="Show less"]::after,
+.rview-all-btn.show-less::after {
+  content: "↑";
+}
+
+/* ===== Secondary Button in Card Footer (if used) ===== */
+.rshow-all-complaints .rinsa-btn.secondary {
+  background: white;
+  border: 1px solid #e0e0e0;
+  color: #555;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.rshow-all-complaints .rinsa-btn.secondary:hover {
+  background: #f5f5f5;
+  border-color: #ccc;
+  color: #333;
+}
+
+/* ===== Card Header Layout (to align button properly) ===== */
+.rcard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rcard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== Responsive adjustments ===== */
+@media (max-width: 768px) {
+  .rview-all-btn {
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+  
+  .rcard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .rcard-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
